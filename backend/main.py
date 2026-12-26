@@ -20,6 +20,24 @@ def get_connection():
         database=os.getenv("DB_NAME"),
     )
 
+def history_db(sql, values=()):
+    conn = mysql.connector.connect(
+        host=os.getenv("DB_HOST"),
+        user=os.getenv("APP_DB_USER"),
+        password=os.getenv("APP_DB_PASSWORD"),
+        database="app_data",
+        autocommit=True,
+    )
+    cursor = conn.cursor(dictionary=True)
+    cursor.execute(sql, values)
+    result = cursor.fetchall() if cursor.with_rows else cursor.lastrowid
+    conn.close()
+    return result
+
+@app.get("/api/history")
+def history():
+    return history_db("SELECT * FROM query_history ORDER BY id DESC LIMIT 100")
+
 @app.get("/api/health")
 def health():
     return {"status": "ok"}
@@ -66,8 +84,12 @@ Reply in JSON with keys "sql" and "explanation"."""
     if not response.ok:
         print("OLLAMA ERROR:", response.text)
     response.raise_for_status()
-    return json.loads(response.json()["response"])
-
+    data = json.loads(response.json()["response"])
+    data["id"] = history_db(
+        "INSERT INTO query_history (user_question, generated_sql, explanation, status) VALUES (%s, %s, %s, %s)",
+        (q.question, str(data.get("sql")), str(data.get("explanation")), "generated"),
+    )
+    return data
 class SqlRequest(BaseModel):
     sql: str
 

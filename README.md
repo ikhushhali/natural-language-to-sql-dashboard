@@ -15,7 +15,6 @@ write the SQL, checks that it is safe, and runs it.
 - AI SQL generation with explanation
 - SQL safety checks (SELECT only)
 - Query execution with a read-only user
-
-## Pending
 - Query history
+## Pending
 - React dashboard, tables and charts
