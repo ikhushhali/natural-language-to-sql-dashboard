@@ -7,7 +7,7 @@ write the SQL, checks that it is safe, and runs it.
 - Backend: Python, FastAPI
 - Database: MySQL (used in place of PostgreSQL)
 - AI: Ollama (qwen2.5-coder:7b)
-- Frontend: React (in progress)
+- Frontend: React (vite)
 
 ## Completed
 - MySQL demo sales database
@@ -16,5 +16,7 @@ write the SQL, checks that it is safe, and runs it.
 - SQL safety checks (SELECT only)
 - Query execution with a read-only user
 - Query history
+-React question box and result table
+
 ## Pending
-- React dashboard, tables and charts
+- Dashboard pages and charts
